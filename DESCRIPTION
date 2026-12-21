@@ -1,0 +1,39 @@
+Package: sisamR
+Type: Package
+Title: Download Daily Air Quality Data from SISAM (INPE)
+Version: 0.2.0
+Authors@R: c(
+    person("Wagner", "Tassinari",
+           email = "wagner.tassinari@ufrrj.br",
+           role = c("aut", "cre"),
+           comment = c(ORCID = "0000-0002-3799-1261"))
+  )
+Description: Downloads daily surface concentrations of air pollutants from the
+    Sistema de Informacoes Ambientais Integrado a Saude (SISAM) of the National
+    Institute for Space Research (INPE), for any Brazilian municipality. The
+    user selects the pollutants (PM2.5, PM10, O3, NO2, SO2 and CO), the period
+    and the municipalities and/or states, and receives a tidy data frame with
+    one row per municipality, date and pollutant. Historical reanalysis data
+    (2010 to 2025), the operational daily forecast (2024 onwards, including
+    2026) and the calibrated PM2.5 reanalysis are available, with a local cache
+    to avoid repeated requests.
+License: MIT + file LICENSE
+URL: https://github.com/wtassinari/sisamR
+BugReports: https://github.com/wtassinari/sisamR/issues
+Encoding: UTF-8
+Depends:
+    R (>= 4.1.0)
+Imports:
+    httr2 (>= 1.0.0),
+    jsonlite,
+    tools,
+    utils
+Suggests:
+    knitr,
+    rmarkdown,
+    testthat (>= 3.0.0),
+    withr
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.2
+VignetteBuilder: knitr
+Roxygen: list(markdown = TRUE)

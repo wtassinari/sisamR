@@ -1,0 +1,127 @@
+---
+title: "Getting started with sisamR"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Getting started with sisamR}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", eval = FALSE)
+```
+
+# Introduction
+
+`sisamR` downloads daily air-quality data from **SISAM**, the Environmental
+Health Information System of Brazil's National Institute for Space Research
+(INPE). It follows the same design as
+[queimadasR](https://github.com/wtassinari/queimadasR): one main function,
+`download_sisam()`, returns a tidy data frame for the pollutants, period and
+municipalities or states you choose. A secondary helper, `aggregate_sisam()`,
+summarises the result by day, week, month or year.
+
+```{r}
+library(sisamR)
+```
+
+# Before downloading
+
+Three helpers answer the usual questions before a download:
+
+```{r}
+# Which pollutants are available?
+sisam_pollutants()
+
+# Municipalities of Rio de Janeiro (name, IBGE code, state)
+sisam_municipalities(state = "RJ")
+
+# Search by name (accents and case are ignored)
+sisam_municipalities(search = "campinas")
+
+# How far does each product go?
+sisam_coverage()
+
+# Is the SISAM service answering?
+sisam_status()
+```
+
+# The main function
+
+```{r}
+df <- download_sisam(
+  start_date_str        = "01/08/2024",
+  end_date_str          = "31/08/2024",
+  target_pollutants     = c("pm2_5", "pm10"),
+  target_municipalities = c("Sao Paulo", "Campinas"),
+  target_states         = "SP"
+)
+```
+
+The most important arguments are:
+
+| Argument | Meaning |
+|---|---|
+| `start_date_str`, `end_date_str` | Period, inclusive, as `"DD/MM/YYYY"`, `"YYYY-MM-DD"` or `Date` |
+| `target_pollutants` | `pm2_5`, `pm10`, `o3`, `no2`, `so2`, `co`; `NULL` = all |
+| `target_states` | Codes (`"SP"`) or names; all municipalities of the state |
+| `target_municipalities` | Names or IBGE codes; `target_states` then filters |
+| `product` | `"reanalysis"` (2010–2025), `"forecast"` (2024 onwards, incl. 2026), `"calibrated"` (PM2.5, six capitals) |
+| `forecast_day` | Forecast horizon, 0 to 5 days (forecast product) |
+
+The result has one row per municipality, date and pollutant:
+
+```{r}
+str(df)
+```
+
+# 2026 data
+
+The historical reanalysis ends on 2025-12-31 (about a six-month delay). SISAM
+keeps the operational forecast issued for every day since 2024, so 2026 can be
+downloaded with `product = "forecast"`. One request is made per day and
+pollutant; keep `sleep_sec` at 0.5–1 for long periods and reuse the cache when
+possible.
+
+```{r}
+df_2026 <- download_sisam("01/11/2026", "30/11/2026",
+                          target_pollutants = "pm2_5",
+                          target_states = "RJ",
+                          product = "forecast",
+                          sleep_sec = 0.5)
+```
+
+# Aggregating
+
+```{r}
+monthly <- aggregate_sisam(df, "monthly",
+                           stats = c("mean", "median", "min", "max", "cv"))
+weekly  <- aggregate_sisam(df, "weekly", target_pollutants = "pm2_5",
+                           stats = "mean")
+wide    <- aggregate_sisam(df, "monthly", format = "wide")
+```
+
+`cv` is the coefficient of variation (`sd / mean * 100`). `n_days` counts the
+days with a value.
+
+# A simple plot
+
+```{r, fig.width = 7, fig.height = 4}
+d <- df[df$pollutant == "pm2_5", ]
+cols <- c("São Paulo" = "#e4572e", "Campinas" = "#1b6ca8")
+plot(range(d$date), range(d$value), type = "n",
+     xlab = "Date", ylab = "PM2.5 (µg/m³)", main = "SISAM — August 2024")
+for (m in names(cols)) {
+  dm <- d[d$municipality == m, ]
+  lines(dm$date, dm$value, col = cols[m], lwd = 2)
+}
+legend("topright", names(cols), col = cols, lwd = 2)
+```
+
+# Caveats
+
+SISAM values are model estimates. The reanalysis is a CAMS-based
+reconstruction, the forecast is the value issued for each day and the
+calibrated product adjusts PM2.5 to monitoring stations in selected capitals.
+Availability depends on the INPE service; when a download fails, run
+`sisam_status()` to see which endpoint is not answering.
