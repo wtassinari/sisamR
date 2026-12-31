@@ -246,7 +246,7 @@ Service (CAMS), whose modelled fields underpin the reanalysis.
 
 > **Important:** When publishing results derived from `sisamR`, **primarily cite INPE / SISAM** as the data source — the package is only a client for downloading and aggregating published data. Cite `sisamR` alongside it to document software reproducibility.
 
-### Primary data source (INPE / SISAM)
+### 1. Primary data source (INPE / SISAM)
 
 - **ABNT:** INSTITUTO NACIONAL DE PESQUISAS ESPACIAIS (INPE). **Sistema de Informações Ambientais Integrado à Saúde (SISAM)**. São José dos Campos: INPE, [2026]. Disponível em: https://data.inpe.br/queimadas/sisam/. Acesso em: 31 dez. 2026.
 - **Description:** National Institute for Space Research (INPE). SISAM — Environmental Health Information System. https://data.inpe.br/queimadas/sisam/
