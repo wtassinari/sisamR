@@ -270,11 +270,11 @@ Service (CAMS), whose modelled fields underpin the reanalysis.
 ```bibtex
 @Manual{sisamR,
   title       = {sisamR: Download Daily Air Quality Data from SISAM (INPE)},
-  author      = {Wagner Tassinari and Coauthor Name and Coauthor Name},
+  author      = {Wagner Tassinari et al.},
   year        = {2026},
   note        = {R package version 0.2.0},
   url         = {[https://github.com/wtassinari/sisamR](https://github.com/wtassinari/sisamR)},
-  institution = {Universidade Federal Rural do Rio de Janeiro}
+  institution = {Fundação Oswaldo Cruz e Universidade Federal Rural do Rio de Janeiro}
 }
 ```
 
