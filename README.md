@@ -242,10 +242,6 @@ We thank the National Institute for Space Research (INPE) for developing and
 making SISAM data publicly available, and the Copernicus Atmosphere Monitoring
 Service (CAMS), whose modelled fields underpin the reanalysis.
 
-## 🙏 Acknowledgements
-
-We thank the **National Institute for Space Research (INPE)** for developing, maintaining, and publicly sharing **SISAM** data, and the **Copernicus Atmosphere Monitoring Service (CAMS)**, whose modelled fields underpin the reanalysis.
-
 ## 📚 How to cite
 
 > **Important:** When publishing results derived from `sisamR`, **primarily cite INPE / SISAM** as the data source — the package is only a client for downloading and aggregating published data. Cite `sisamR` alongside it to document software reproducibility.
@@ -263,6 +259,23 @@ We thank the **National Institute for Space Research (INPE)** for developing, ma
   year         = {2026},
   url          = {[https://data.inpe.br/queimadas/sisam/](https://data.inpe.br/queimadas/sisam/)},
   note         = {Programa Queimadas}
+}
+```
+
+### 2. Software package (`sisamR`)
+
+- **ABNT:** TASSINARI, W. et al. **sisamR**: download of daily air-quality data from SISAM (INPE) in R. Version 0.2.0. Rio de Janeiro: [s.n.], 2026. R package. Available at: https://github.com/wtassinari/sisamR.
+- **Description:** Tassinari, W. et al. (2026). sisamR: Download Daily Air Quality Data from SISAM (INPE). R package version 0.2.0. https://github.com/wtassinari/sisamR
+- **BibTeX:**
+
+```bibtex
+@Manual{sisamR,
+  title       = {sisamR: Download Daily Air Quality Data from SISAM (INPE)},
+  author      = {Wagner Tassinari and Coauthor Name and Coauthor Name},
+  year        = {2026},
+  note        = {R package version 0.2.0},
+  url         = {[https://github.com/wtassinari/sisamR](https://github.com/wtassinari/sisamR)},
+  institution = {Universidade Federal Rural do Rio de Janeiro}
 }
 ```
 
