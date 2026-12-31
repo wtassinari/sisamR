@@ -218,8 +218,7 @@ Use these small utilities to explore what is available, check the service, and m
 - **Automatic clipping:** Requests beyond a product's published range are clipped with a notice (for example, `reanalysis` stops at `2025-12-31`; use `product = "forecast"` for 2026).
 - **Resumable cache:** Responses are stored locally (`sisam_cache()`). Repeated queries skip INPE, and interrupted multi-day downloads resume from already-cached days.
 - **Rate limiting & retries:** Requests are paced by `sleep_sec` with backoff retries if SISAM throttles bursts (HTTP 400).
-- **Modelled estimates:** Values come from SISAM models (CAMS-based `reanalysis`, operational `forecast`, or station-adjusted `calibrated` PM2.5), not direct ground-station readings.
-
+- **Modelled estimates:** Values come from SISAM models (Copernicus Atmosphere Monitoring Service - CAMS, based reanalysis, operational forecast, or station-adjusted calibrated PM2.5), not direct ground-station readings. Because atmospheric models and bias-correction routines can under- or overestimate local peaks (especially during intense biomass-burning episodes), document the `product` and horizon used. See the [SISAM portal](https://data.inpe.br/queimadas/sisam/), INPE technical sheets, and validation studies such as *Revista Brasileira de Epidemiologia* (2024, doi:10.1590/1980-549720240068).
 
 ## 🎯 Applications
 
