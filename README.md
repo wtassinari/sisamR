@@ -18,13 +18,26 @@ year. No data are simulated: what is returned is what SISAM publishes.
 
 ## 🗂️ What you can download
 
-| Product | Period (Dec 2026) | Content | Notes |
-|---|---|---|---|
-| `"reanalysis"` (default) | 2010-01-01 → 2025-12-31 | Daily series of all six pollutants | CAMS-based reconstruction; ~6-month delay, so 2026 is not there yet |
-| `"forecast"` | 2024-01-01 → today + 5 days | **Daily data for 2026**, all six pollutants, all 5,571 municipalities | Operational forecast kept day by day; `forecast_day = 0` reads the value issued for that day |
-| `"calibrated"` | 2015 → 2025 (varies by city) | PM2.5 adjusted to local monitoring stations | São Paulo and Rio de Janeiro (2015–2025), Belo Horizonte (2019–2024), Brasília (2024–2025), São Luís and Vitória (2023–2024) |
+| Product | Period (Dec 2026) | Pollutants | Coverage | Best for |
+|---|---|---|---|---|
+| `"reanalysis"` *(default)* | 2010-01-01 → 2025-12-31 | All six | All 5,571 municipalities | Historical studies (~6-month lag) |
+| `"forecast"` | 2024-01-01 → today + 5 days | All six | All 5,571 municipalities | **2026** and recent dates (`forecast_day = 0`) |
+| `"calibrated"` | 2015 → 2025 *(varies by city)* | PM2.5 only | 6 selected cities | Local accuracy (station-adjusted) |
 
 Pollutants: `pm2_5`, `pm10`, `o3`, `no2`, `so2` (µg/m³) and `co` (ppm).
+
+#### Choosing the right `product`
+
+In `download_sisam()`, the `product` argument defines which SISAM data source you want to retrieve:
+
+- **`"reanalysis"` (default — best for historical studies):**  
+  A consistent, long-term historical series (2010–2025) covering all six pollutants (`pm2_5`, `pm10`, `o3`, `no2`, `so2`, and `co`). It is built as a CAMS-based atmospheric reconstruction and validated before publication. Because of this processing, there is a **~6-month publication lag**, which is why 2026 is not available here yet.
+
+- **`"forecast"` (best for 2026 and recent dates):**  
+  INPE's operational daily air-quality forecast, stored day by day from 2024 up to **today + 5 days** for all six pollutants and all 5,571 Brazilian municipalities. Setting `forecast_day = 0` retrieves the value issued for that exact day. Use this option when you need **2026 data**, keeping in mind that operational forecasts are methodologically different from consolidated reanalysis.
+
+- **`"calibrated"` (best for local accuracy on PM2.5):**  
+  PM2.5 estimates statistically adjusted using local ground-monitoring stations. It offers improved local accuracy, but is limited to specific cities and periods: São Paulo and Rio de Janeiro (2015–2025), Belo Horizonte (2019–2024), Brasília (2024–2025), and São Luís and Vitória (2023–2024).
 
 ## 📦 Installation
 
