@@ -264,5 +264,6 @@ We thank the **National Institute for Space Research (INPE)** for developing, ma
   url          = {[https://data.inpe.br/queimadas/sisam/](https://data.inpe.br/queimadas/sisam/)},
   note         = {Programa Queimadas}
 }
+```
 
 <p align="center"><img src="sticker_sisamR.png" width="220" alt="sisamR sticker"/></p>
