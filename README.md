@@ -5,10 +5,7 @@
 [![Version](https://img.shields.io/badge/version-0.2.0-orange)](NEWS.md)
 [![Tests](https://img.shields.io/badge/tests-130%20passing-brightgreen)](#)
 
-**sisamR** downloads daily air-quality data from **SISAM** — the Environmental
-Health Information System of the National Institute for Space Research
-(INPE, Brazil). For any Brazilian municipality it returns a tidy data frame
-with one row per municipality, date and pollutant, ready for analysis.
+**sisamR** downloads daily air-quality data from **SISAM** — the Environmental Health Information System of Brazil's National Institute for Space Research (INPE). It returns a tidy data frame for any Brazilian municipality (one row per municipality, date, and pollutant), ready for plotting, modelling, or export.
 
 The package does one thing: **extraction**. As in
 [queimadasR](https://github.com/wtassinari/queimadasR), a single main
@@ -61,8 +58,8 @@ df_sp <- download_sisam(
 )
 head(df_sp)
 
-# --- Example 2: a whole state (SP), all pollutants, June 2024 ---------------
-df_sp_all <- download_sisam("01/06/2024", "30/06/2024", target_states = "SP")
+# --- Example 2: a whole state (AC), all pollutants, June 2024 ---------------
+df_ac_all <- download_sisam("01/06/2024", "30/06/2024", target_states = "AC")
 
 # --- Example 3: multi-year reanalysis, automatically split in 366-day blocks -
 df_hist <- download_sisam(
@@ -177,6 +174,12 @@ date and pollutant:
 - Urban health indicators and time-series or spatial analysis for all
   Brazilian municipalities
 - Teaching reproducible data access in R
+
+### ⚠️ Limitations
+- **Modelled estimates, not station data:** Values come from SISAM (CAMS-based `reanalysis`, operational `forecast`, and station-adjusted `calibrated` PM2.5), so spatial/local accuracy varies.
+- **Publication lag:** `reanalysis` has a ~6-month delay (e.g., `2025-12-31` in Dec 2026); use `forecast` for recent/2026 dates, knowing it is operational forecast data rather than consolidated reanalysis.
+- **Uneven calibration coverage:** `calibrated` PM2.5 is only available for select cities and periods.
+- **Extraction scope and API limits:** The package only downloads and aggregates published data; requests are split into 366-day blocks and may face throttling/retries on bursts.
 
 ## 🙏 Acknowledgements
 
